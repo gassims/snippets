@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHIS2 Annual Conference 2027 - Call for Presentations</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            max-width: 1920px;
+            max-height: 1080px;
+            margin: 0 auto;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .carousel__track {
+            display: flex;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            position: relative;
+            z-index: 0;
+            overflow-x: scroll;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel__track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel__slide {
+            flex: 0 0 100%;
+            list-style: none;
+            scroll-snap-align: start;
+            padding-right: 0;
+        }
+
+        .carousel__slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .nav-button {
+            position: absolute;
+            background: rgb(0 0 0 / 21%);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            padding: 10px 14px;
+            cursor: pointer;
+            z-index: 999;
+            font-size: 1.5rem;
+            transition: background 0.2s ease;
+            bottom: 17%;
+        }
+
+        .nav-button:hover {
+            background: rgb(0 0 0 / 49%);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="carousel" aria-roledescription="carousel" aria-label="Image Slideshow" tabindex="0">
+        <ul class="carousel__track" id="carouselTrack">
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="Banner for the DHIS2 Annual Conference Climate & Health Academy, taking place 14–17 June 2027 in Oslo, Norway, paired with circular photographic collages of attendees and researchers and the subheading 'Call for Presentations: Everything you need to know!' on a deep blue background. (Scroll to learn more)"
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/25a6e79201bf22dd329864a84679ea00.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="What is the Call for Presentations? An invitation to submit short descriptive texts, known as 'abstracts,' which detail DHIS2-related projects, case studies, or research initiatives you've been involved in, and which you would like to present at the Annual Conference. We will accept submissions for the 2027 conference until midnight CET on 29 January 2027."
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/c2ec3c04466b25c4273e377b65d1be9d.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="Who can submit? Anyone working with DHIS2—from practitioners and researchers to developers, policymakers and beyond. We hope to hear from known DHIS2 experts and newcomers alike. Submissions are encouraged from all regions, sectors and industries, and we welcome entries in English, French and Spanish."
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/cffa625373f49fe8ea457f0326d5ec4c.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="What should I submit? We are accepting abstracts on any topic related to DHIS2. This year, we are also particularly interested in submissions related to the following topics: DHIS2 for Climate and Health; Digitizing primary healthcare with DHIS2; Supporting positive impacts with DHIS2; Critical thinking around AI use, pros and cons; DHIS2 and digital public infrastructure; DHIS2 and digital sovereignty; Research with, on, and for DHIS2."
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/944748efd4130a578eb700ba310367f2.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="What happens after I submit? All submissions are reviewed by a panel of experts and domain specialists. Accepted abstracts are selected for presentation as one of the following: Presentation as part of a conference session (on-site), Lightning talk (on-site), Poster presentation (on-site), or Digital poster (online). Authors will be notified about the decision in early 2027."
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/a8cdc77b0f3787cebc651b4819671132.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="Why should I submit? This is a unique opportunity to showcase your work and contribute to the future of DHIS2. Sharing your experiences, challenges, successes and lessons learned can help others in the DHIS2 community. Be recognized among your peers on a global stage!"
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/f241bab7abe216237a34d6b5bab066c2.png">
+            </li>
+            <li class="carousel__slide"><img class="slider-images" loading="eager"
+                    alt="What if I have questions? Read more on the conference website at dac2027.dhis2.org, or contact our team via email at cfa2027@dhis2.org."
+                    src="https://receieve.my.canva.site/dac2027/_assets/media/7a56bbbf7e22e777d85f5b9c6450103a.png">
+            </li>
+        </ul>
+        <button class="nav-button prev" onclick="moveSlide(-1)" aria-label="Previous slide"
+            aria-controls="carouselTrack"> &lt; </button>
+        <button class="nav-button next" onclick="moveSlide(1)" aria-label="Next slide" aria-controls="carouselTrack">
+            &gt; </button>
+    </div>
+
+    <script>
+        const carousel = document.querySelector('.carousel');
+        const track = document.getElementById('carouselTrack');
+        const totalSlides = track.children.length;
+        const maxScrollIndex = totalSlides - 1;
+        let currentSlideIndex = 0;
+
+        // Keep currentSlideIndex accurate during touch swipes or trackpad scrolling
+        track.addEventListener('scroll', () => {
+            const slideWidth = track.offsetWidth;
+            if (slideWidth > 0) {
+                currentSlideIndex = Math.round(track.scrollLeft / slideWidth);
+            }
+        }, { passive: true });
+
+        // Re-align the active slide cleanly when the browser window resizes
+        window.addEventListener('resize', () => {
+            track.scrollTo({
+                left: currentSlideIndex * track.offsetWidth,
+                behavior: 'instant'
+            });
+        });
+
+        // Support Left/Right arrow keys when the carousel is focused
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+            if (e.key === 'ArrowRight') moveSlide(1);
+        });
+
+        function moveSlide(direction) {
+            const slideWidth = track.offsetWidth;
+            let nextIndex = currentSlideIndex + direction;
+            let scrollBehavior = 'smooth';
+
+            if (nextIndex < 0) {
+                nextIndex = maxScrollIndex;
+                scrollBehavior = 'instant';
+            } else if (nextIndex > maxScrollIndex) {
+                nextIndex = 0;
+                scrollBehavior = 'instant';
+            }
+
+            track.scrollTo({
+                left: nextIndex * slideWidth,
+                behavior: scrollBehavior
+            });
+
+            currentSlideIndex = nextIndex;
+        }
+
+        window.addEventListener('load', () => {
+            track.scrollTo({ left: 0, behavior: 'instant' });
+        });
+    </script>
+</body>
+
+</html>
